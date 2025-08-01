@@ -1,0 +1,30 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; }
+
+  :root {
+    --bg: 244 245 247;
+    --surface: 255 255 255;
+    --text: 17 19 21;
+    --muted: 94 97 112;
+  }
+
+  html.dark {
+    --bg: 14 14 15;
+    --surface: 17 19 21;
+    --text: 255 255 255;
+    --muted: 138 142 151;
+  }
+
+  body { @apply bg-bg text-text font-sans antialiased overflow-x-hidden; }
+  a    { @apply text-accent no-underline hover:underline transition opacity-90; }
+  header,
+  nav   { @apply bg-surface/90 backdrop-blur border-b border-muted/20; }
+  ::-webkit-scrollbar { display: none; }
+}
+
